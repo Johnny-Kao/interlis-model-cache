@@ -1,0 +1,120 @@
+name: First INTERLIS download verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bootstrap.yml'
+permissions:
+  contents: read
+concurrency:
+  group: interlis-bootstrap
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify in GitHub-hosted runner
+        env:
+          MODEL_LOCK: '[{"name":"Units","url":"https://models.interlis.ch/refhb23/Units-20120220.ili","sha256":"45a233d3f2a681f2573965fb9ee6a98d279bdadbca94107874a22aa0c733a92d"},{"name":"Base_LV95","url":"https://405.sia.ch/models/2015/Base_d-20181005.ili","sha256":"f92558708c6a2ce3a2747918f84d781dbbcf1ef6965d001b4a4cfe6e9cac650d"},{"name":"SIA405_Base_Abwasser_1_LV95","url":"https://vsa.ch/models/2020_1/SIA405_Base_Abwasser_1_2_d_LV95-20231018.ili","sha256":"d368a421e126dd7aba8d4cac27761089469590a4d0fcaed4d47f55241f0a63c6"},{"name":"SIA405_ABWASSER_2020_1_LV95","url":"https://vsa.ch/models/2020_1/SIA405_Abwasser_2020_1_2_d_LV95-20251129.ili","sha256":"dfb6e30f4ee8764f609dbe4c662103b60fe096681218fa6c16a2b5524dce6cc0"},{"name":"DSS_2020_1_LV95","url":"https://vsa.ch/models/2020_1/VSA_DSS_2020_1_2_d_LV95-20251129.ili","sha256":"8d6aab1cd148e93fac741a05613a6c6e8cf23789a5ddbd535c86993a12ab416e"},{"name":"VSA_KEK_2020_1_LV95","url":"https://vsa.ch/models/2020_1/VSA_KEK_2020_1_2_d_LV95-20260717.ili","sha256":"46d0c611575613374543b716b362762e87090b3696c5f8f7d251cb3eb0925491"}]'
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tempfile
+          import time
+          import urllib.parse
+          from collections import Counter
+          from scripts.sync_indexes import check, request, normalized, restricted, INDEXES, RETRYABLE
+          
+          models = json.loads(os.environ["MODEL_LOCK"])
+          config = json.loads(Path("config/sources.json").read_text())
+          assert len(config["repositories"]) == 35
+          with tempfile.TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              groups = {}
+              for item in config["repositories"]:
+                  base = item["url"]
+                  groups.setdefault(urllib.parse.urlsplit(base).hostname, []).append(base)
+              def fetch_group(bases):
+                  results = []
+                  for base in bases:
+                      for name in INDEXES:
+                          url = base + name
+                          response = {}
+                          def capture(url, previous):
+                              status, headers, body = request(url, previous)
+                              response.update(status=status, headers=normalized(headers), body=body)
+                              return status, headers, body
+                          entry, result = check(url, name, {}, fetch=capture)
+                          if entry and response.get("status") == 200:
+                              body = response["body"]
+                              assert hashlib.sha256(body).hexdigest() == entry["sha256"]
+                              dest = root / "indexes" / hashlib.sha256(base.encode()).hexdigest() / name
+                              dest.parent.mkdir(parents=True, exist_ok=True)
+                              dest.write_bytes(body)
+                              assert hashlib.sha256(dest.read_bytes()).hexdigest() == entry["sha256"]
+                              result["bootstrap_status"] = "downloaded_verified"
+                              result["sha256"] = entry["sha256"]
+                          else:
+                              result["bootstrap_status"] = result["status"]
+                          results.append(result)
+                  return results
+              with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                  indexes = [r for group in pool.map(fetch_group, groups.values()) for r in group]
+              model_report = []
+              for item in models:
+                  r = {"name": item["name"], "url": item["url"]}
+                  for attempt in range(4):
+                      r["attempts"] = attempt + 1
+                      try:
+                          status, headers, body = request(item["url"], {})
+                          headers = normalized(headers)
+                          r["http"] = status
+                          if status == 200:
+                              if restricted(headers):
+                                  r["status"] = "not_stored_policy"
+                              elif hashlib.sha256(body).hexdigest() != item["sha256"]:
+                                  r["status"] = "hash_mismatch"
+                              else:
+                                  dest = root / "models" / item["sha256"]
+                                  dest.parent.mkdir(parents=True, exist_ok=True)
+                                  dest.write_bytes(body)
+                                  assert hashlib.sha256(dest.read_bytes()).hexdigest() == item["sha256"]
+                                  r.update(status="downloaded_verified", bytes=len(body), sha256=item["sha256"])
+                              break
+                          r["status"] = "unavailable"
+                          if status not in RETRYABLE:
+                              break
+                          retry_after = headers.get("retry-after")
+                          if retry_after and (not retry_after.isdecimal() or int(retry_after) > 60):
+                              break
+                          delay = max(2 ** (attempt+1), int(retry_after or "0"))
+                      except OSError:
+                          r["status"] = "unavailable"
+                          delay = 2 ** (attempt+1)
+                      except ValueError:
+                          r["status"] = "invalid_response"
+                          break
+                      if attempt < 3:
+                          time.sleep(delay)
+                  model_report.append(r)
+              report = {"execution": "GitHub-hosted runner", "scope": "first download and verification; raw files are temporary, not a public mirror", "indexes": indexes, "models": model_report}
+              Path(os.environ["RUNNER_TEMP"], "bootstrap-report.json").write_text(json.dumps(report, indent=2) + "\n")
+              summary = {"indexes": dict(Counter(r["bootstrap_status"] for r in indexes)), "models": dict(Counter(r["status"] for r in model_report))}
+              print(json.dumps(summary))
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write("## Bootstrap result\n\n" + "\n".join("- " + k + ": " + json.dumps(v) for k,v in summary.items()) + "\n\nRaw files are not published or persisted across runs pending source review. Only the verification report is retained.\n")
+          PY
+      - name: Save verification report only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootstrap-verification-report
+          path: ${{ runner.temp }}/bootstrap-report.json
+          retention-days: 30
