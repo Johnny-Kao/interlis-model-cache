@@ -161,6 +161,12 @@
     "last_modified": "Thu, 24 Apr 2025 05:10:22 GMT",
     "sha256": "dbac468776d5da97f2c19a7f167698a51de9fdc61d1398a0b5a0e7a139d8c5bd"
   },
+  "https://models.geo.gl.ch/ilisite.xml": {
+    "bytes": 1256,
+    "etag": "\"67d03dee-4e8\"",
+    "last_modified": "Tue, 11 Mar 2025 13:43:10 GMT",
+    "sha256": "c617fa2df1969eb1387abf7e3b5f195d3bd19364eed1efc680b1c68e611464fc"
+  },
   "https://models.geo.gr.ch/ilimodels.xml": {
     "bytes": 14005,
     "sha256": "881dc3a4f341292f594310489eca8746eab1582277f6b9578f97e58abbc88cb6"
@@ -294,5 +300,17 @@
     "etag": "\"0x8DF508ACA1261B9\"",
     "last_modified": "Wed, 02 Dec 2026 15:41:53 GMT",
     "sha256": "f62a2e2dda3fe3fbea8a8ad8b6f91fcb25d082bbdeddce92ea8293b0fa4224c7"
+  },
+  "https://vsa.ch/models/ilimodels.xml": {
+    "bytes": 138708,
+    "etag": "\"21dd4-6a5a12cd-d5614f04b77b3511;;;\"",
+    "last_modified": "Fri, 17 Jul 2026 11:32:29 GMT",
+    "sha256": "797c89c4a8eb20f8b8b0316decd284824205f0ca9bf0212dfa308ca9a1459635"
+  },
+  "https://vsa.ch/models/ilisite.xml": {
+    "bytes": 1224,
+    "etag": "\"4c8-61def6c9-2c62a74e8428085f;;;\"",
+    "last_modified": "Wed, 12 Jan 2022 15:42:01 GMT",
+    "sha256": "c1e73595e4efa47558c9e2d18432e1924667caf0ad523b9409d3019b9a03d9b2"
   }
 }
