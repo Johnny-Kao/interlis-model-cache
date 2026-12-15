@@ -96,6 +96,11 @@ def check(url, name, previous, fetch=request, sleep=time.sleep):
                     if headers.get(key):
                         entry[field] = headers[key]
                 return entry, result
+            # A configured repository can be used without its topology index.
+            # Match ili2c's missing-site semantics, not missing model metadata.
+            if status == 404 and name == "ilisite.xml":
+                result["status"] = "optional_missing"
+                return ({} if restricted(headers) else previous), result
             result["error"] = "HTTP " + str(status)
             retry = status in RETRYABLE
             if restricted(headers):

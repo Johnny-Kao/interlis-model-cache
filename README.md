@@ -50,7 +50,7 @@ Runs at 03:17 UTC (04:17 CET / 05:17 CEST), on manual dispatch, and on main chan
 2. Fetch the two public XML indexes with HTTP conditional requests when a previous validator exists. Use ETag preferentially, otherwise Last-Modified.
 3. HTTP 304 retains the previous fingerprint. HTTP 200 is parsed, checked for the expected INTERLIS index type and hashed with SHA-256. Unchanged bytes do not change the tracked state.
 4. Transient HTTP 408/429/5xx (500, 502, 503, 504), network and timeout failures get up to three retries after the initial attempt, with exponential backoff and jitter. Respect short numeric Retry-After values; defer long or date-form Retry-After responses. Other HTTP errors and invalid XML are not retried.
-5. Preserve the previous permitted fingerprint on failure. Mark missing baselines as unavailable; do not represent them as usable snapshots.
+5. Preserve the previous permitted fingerprint on failure. A 404 for the optional `ilisite.xml` topology index is `optional_missing`, not a model-index failure; continue checking `ilimodels.xml` independently. Other failures remain `stale` or `unavailable`. A retained fingerprint is not a usable snapshot. Recheck optional indexes on every run.
 6. Commit only changed fingerprint state, not daily timestamps or raw contents. Upload the per-run JSON status report as a 30-day Actions artifact. Upstream issues produce warnings; script/test/infrastructure failures fail the job.
 
 Each HTTP request has a 10-second socket timeout and each index is limited to 8 MiB. The job has a 25-minute hard timeout. No credentials or non-public endpoints are used.
@@ -64,6 +64,9 @@ Each HTTP request has a 10-second socket timeout and each index is limited to 8 
 | checked_not_cached | Response restricts shared caching; no persistent fingerprint/validator |
 | stale | Check failed, previous permitted fingerprint retained |
 | unavailable | Check failed, no permitted previous fingerprint |
+| optional_missing | `ilisite.xml` returned HTTP 404; no topology information available, model index handled independently |
+
+For example, Valais (VS) returned HTTP 404 for `ilisite.xml` but a valid `ilimodels.xml` with nine model records in the [compatibility diagnostic](https://github.com/Johnny-Kao/interlis-model-cache/actions/runs/49589197191). The distinction follows [ili2c repository traversal](https://github.com/claeis/ili2c/blob/cbccff35fc98fdfa370e42e3bb39bb4edd70a658/src/main/java/ch/interlis/ilirepository/impl/RepositoryVisitor.java#L104-L129). A previous topology fingerprint retained after a 404 is historical, not proof of current availability.
 
 The XML checks are structural sanity checks, not schema or compiler validation. Upstream HTTP success alone does not establish model correctness. A response marked private or no-store is not retained in shared state. The status report records only operational observations, not response bodies.
 

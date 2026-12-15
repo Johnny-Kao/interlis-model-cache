@@ -55,5 +55,36 @@ class SyncTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_xml(b"<!DOCTYPE x><TRANSFER/>", NAME)
 
+    def test_missing_optional_site_index(self):
+        for previous in ({}, {"sha256": "old"}):
+            with self.subTest(previous=previous):
+                a, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
+                                  previous, lambda *_: (404, {}, b""), lambda _: self.fail())
+                self.assertEqual(a, previous)
+                self.assertEqual(report["status"], "optional_missing")
+                self.assertEqual(report["attempts"], 1)
+
+    def test_missing_required_model_index(self):
+        _, report = check(URL, NAME, {}, lambda *_: (404, {}, b""), lambda _: self.fail())
+        self.assertEqual(report["status"], "unavailable")
+
+    def test_optional_site_server_failure_is_not_missing(self):
+        _, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
+                          {}, lambda *_: (503, {}, b""), lambda _: None)
+        self.assertEqual(report["status"], "unavailable")
+        self.assertEqual(report["attempts"], 4)
+
+    def test_optional_site_missing_with_no_store(self):
+        a, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
+                          {"sha256": "old"}, lambda *_: (404, {"Cache-Control": "no-store"}, b""))
+        self.assertEqual(a, {})
+        self.assertEqual(report["status"], "optional_missing")
+
+    def test_optional_site_recovers(self):
+        xml = b'<TRANSFER><HEADERSECTION><MODELS><MODEL NAME="IliSite09"/></MODELS></HEADERSECTION><DATASECTION/></TRANSFER>'
+        _, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
+                          {}, lambda *_: (200, {}, xml))
+        self.assertEqual(report["status"], "changed")
+
 if __name__ == "__main__":
     unittest.main()
