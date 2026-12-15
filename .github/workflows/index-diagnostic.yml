@@ -16,6 +16,18 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, re
+          from html.parser import HTMLParser
+          class VisibleText(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hidden = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("script", "style"): self.hidden = True
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style"): self.hidden = False
+              def handle_data(self, data):
+                  if not self.hidden and data.strip(): self.parts.append(data.strip())
           import xml.etree.ElementTree as ET
           from scripts.sync_indexes import request, normalized, validate_xml
           for host in ("models.geo.ti.ch", "models.geo.vs.ch"):
@@ -30,6 +42,12 @@ jobs:
                           prefix = body[:4096].decode("utf-8", errors="replace").lstrip("\ufeff \t\r\n")
                           r["html_doctype"] = bool(re.search(r"<!DOCTYPE\s+html\b", prefix, re.I))
                           r["html_tag"] = bool(re.search(r"<html(?:\s|>)", prefix, re.I))
+                          if r["html_tag"]:
+                              parser = VisibleText()
+                              parser.feed(prefix)
+                              r["visible_text"] = " ".join(parser.parts)[:1200]
+                              title = re.search(r"<title[^>]*>(.*?)</title>", prefix, re.I | re.S)
+                              r["page_title"] = title.group(1).strip() if title else None
                           r["transfer_tag"] = bool(re.search(r"<(?:[\w.-]+:)?TRANSFER(?:\s|>)", prefix, re.I))
                           r["doctype_present"] = b"<!DOCTYPE" in body.upper()
                           r["entity_present"] = b"<!ENTITY" in body.upper()
