@@ -1,33 +1,103 @@
 # INTERLIS Model Cache
 
-Research prototype for a reliable, reproducible INTERLIS dependency distribution layer for automated testing. This is an independent project, not an official INTERLIS, KGK or TEKSI service.
+Independent research prototype for reliable and reproducible INTERLIS dependencies in automated testing. Not an official KGK, INTERLIS or TEKSI service.
 
-## Scope
+## Motivation
 
-The initial source inventory contains the 35 repository URLs observed in the TEKSI Wastewater CI log. Production model resolution is outside the scope. No third-party model files are distributed at this stage.
+A failing upstream model repository should not invalidate unrelated downstream code tests. Keep dependency synchronization and upstream health checks separate from ordinary PR CI. Production behavior is outside this project's scope.
 
-## Proposed design
+Previous TEKSI experiments: 153/175 successful metadata checks across 35 observed URLs; 5 sources showed failures; an offline six-model fixture reduced test runtime from 319s to 80s. Conditional requests reduced measured response-body bytes by 93.2% across 26 tested endpoints. These are limited experiments, not service-level guarantees.
 
-1. Synchronize metadata daily using standard HTTP validators where permitted.
-2. Compare metadata and declared checksums; retrieve only necessary changed models. Reconcile when metadata does not reliably reflect file changes.
-3. Respect cache policies and source-specific redistribution permissions. Do not treat a publicly accessible URL as a redistribution license.
-4. Use existing INTERLIS tools for model and metadata validation; preserve repository semantics and dependency consistency.
-5. Retry transient failures at most three times with backoff; respect Retry-After. Do not repeatedly request permanent errors.
-6. Publish a new immutable snapshot only after consistency checks. Preserve the last known good snapshot on failures; mark never-synchronized sources as unavailable.
-7. Keep upstream health reporting separate from downstream CI. CI can select a pinned snapshot.
-8. Avoid commits when content is unchanged. Keep status records separate from content revisions.
+## Current status
 
-## Current state
+**Active:** daily index change detection and availability reporting for 35 configured repository URLs, including both `ilisite.xml` and `ilimodels.xml`. The workflow retains fingerprints and HTTP validators when allowed. It does not publish raw third-party XML or model files.
 
-- Initial inventory and design only.
-- Synchronization implementation and automated schedule not yet enabled.
-- Source permissions, complete model footprint, and full dependency coverage remain to be verified.
-- Identical metadata hashes do not establish interchangeable repository URLs.
+**Not yet active:** a downloadable, validated model snapshot. Redistribution and cache policy reviews remain pending. A fingerprint is not a cached model, and cannot replace a model repository for CI. No production integration or upstream changes have been made.
 
-## Research references
+## Target architecture
+
+```mermaid
+flowchart TD
+    A[35 configured upstream URLs] --> B[Daily index check]
+    B --> C{Index changed?}
+    C -->|No| D[Keep current snapshot]
+    C -->|Yes| E[Resolve changed models]
+    E --> F[Check rights and HTTP policies]
+    F --> G[Download permitted delta]
+    G --> H[Validate checksums and dependency closure]
+    H --> I[Native INTERLIS validation]
+    I -->|Pass| J[Publish immutable snapshot atomically]
+    I -->|Fail| D
+    B -->|Unavailable| D
+    J --> K[Downstream CI pins snapshot]
+    D --> K
+```
+
+The active workflow implements the index check and fingerprint state only; model download, native validation and publication are subsequent implementation gates.
+
+## Source inventory and scope
+
+- `config/sources.json`: exactly the 35 URLs observed in the 2026-12-09 TEKSI CI log. HTTP and HTTPS aliases are intentionally retained until equivalence is confirmed. No automatic crawling or discovery of arbitrary destinations.
+- Both public indexes are checked; `ilidata.xml`, arbitrary datasets, private endpoints and production fallback behavior are excluded.
+- Same-host redirects are permitted, including HTTP to HTTPS. Cross-host redirects and HTTPS downgrades require review.
+- For initial TEKSI validation, six models were sufficient: Units, Base_LV95, SIA405_Base_Abwasser_1_LV95, SIA405_ABWASSER_2020_1_LV95, DSS_2020_1_LV95 and VSA_KEK_2020_1_LV95. This is not proof of coverage of all downstream tests.
+
+## Daily workflow
+
+Runs at 03:17 UTC (04:17 CET / 05:17 CEST), on manual dispatch, and on main changes to workflow/config/code/tests. GitHub schedules are best effort. One concurrent run, up to four host groups in parallel, with sequential requests within each host group.
+
+1. Run offline regression tests.
+2. Fetch the two public XML indexes with HTTP conditional requests when a previous validator exists. Use ETag preferentially, otherwise Last-Modified.
+3. HTTP 304 retains the previous fingerprint. HTTP 200 is parsed, checked for the expected INTERLIS index type and hashed with SHA-256. Unchanged bytes do not change the tracked state.
+4. Transient HTTP 408/429/5xx (500, 502, 503, 504), network and timeout failures get up to three retries after the initial attempt, with exponential backoff and jitter. Respect short numeric Retry-After values; defer long or date-form Retry-After responses. Other HTTP errors and invalid XML are not retried.
+5. Preserve the previous permitted fingerprint on failure. Mark missing baselines as unavailable; do not represent them as usable snapshots.
+6. Commit only changed fingerprint state, not daily timestamps or raw contents. Upload the per-run JSON status report as a 30-day Actions artifact. Upstream issues produce warnings; script/test/infrastructure failures fail the job.
+
+Each HTTP request has a 10-second socket timeout and each index is limited to 8 MiB. The job has a 25-minute hard timeout. No credentials or non-public endpoints are used.
+
+### State and report semantics
+
+| Status | Meaning |
+| --- | --- |
+| changed | Valid-looking index, new fingerprint |
+| unchanged | 304 or identical hash |
+| checked_not_cached | Response restricts shared caching; no persistent fingerprint/validator |
+| stale | Check failed, previous permitted fingerprint retained |
+| unavailable | Check failed, no permitted previous fingerprint |
+
+The XML checks are structural sanity checks, not schema or compiler validation. Upstream HTTP success alone does not establish model correctness. A response marked private or no-store is not retained in shared state. The status report records only operational observations, not response bodies.
+
+## Model snapshot design / publication gate
+
+1. Review the terms for each repository and each relevant model; record the permission, source URL, attribution and any restrictions. Public HTTP access alone does not grant redistribution rights. Do not publish restricted files or cache them in public Actions artifacts.
+2. Read the official index metadata (model name/version, file path, declared checksum and dependencies). Keep repository namespaces and paths separate; identical hashes alone do not establish interchangeable repositories. Do not assume index stability guarantees file stability; reconcile periodically where checksums or publisher contracts are insufficient.
+3. Download only permitted new/changed model files. Verify declared checksums and record SHA-256. Stage a complete dependency-consistent candidate; use the official INTERLIS compiler/repository validation tools against local files without upstream fallback.
+4. Publish only a fully validated immutable snapshot; if any required file, policy or dependency check fails, retain the last known good snapshot. A source that has never succeeded has no fallback. Preserve prior immutable versions for pinned consumers.
+5. Expose freshness and upstream failure status separately. Downstream tests select a fixed snapshot revision; an explicit dependency-update job can test newer candidates before adoption. No live-network fallback in ordinary reproducible CI.
+
+Do not use a snapshot from this repository until this gate is implemented and a validated snapshot exists. No model snapshot is published at present.
+
+## Maintenance
+
+| Path | Purpose |
+| --- | --- |
+| `config/sources.json` | Source inventory and redistribution review status |
+| `scripts/sync_indexes.py` | Standard-library index check, validators, retry, fingerprint |
+| `tests/test_sync_indexes.py` | Offline regression tests |
+| `state/indexes.json` | Generated permitted index fingerprints |
+| `.github/workflows/daily.yml` | Schedule, tests, publication of state and status artifact |
+
+Local tests: `python3 -m unittest discover -s tests -v`.
+
+Manual run: Actions → Daily INTERLIS index sync → Run workflow. Or use `gh workflow run daily.yml` in this repository. The run summary/log and index-sync-report artifact contain failures and statuses. Inspect persistent failures with the upstream operator or Solothurn Repo Checker before changing the inventory. For permanent source changes, update the configuration in a reviewed commit. To pause requests, disable the workflow in Actions. Do not increase concurrency or retry frequency without evidence.
+
+## References
 
 - [TEKSI Wastewater issue #1289](https://github.com/teksi/wastewater/issues/1289)
-- [CI availability experiment](https://github.com/Johnny-Kao/teksi-wastewater-research/actions/runs/49572914520)
-- [HTTP cache evidence experiment](https://github.com/Johnny-Kao/teksi-wastewater-research/actions/runs/49574718601)
+- [Availability experiment](https://github.com/Johnny-Kao/teksi-wastewater-research/actions/runs/49572914520)
+- [HTTP cache experiment](https://github.com/Johnny-Kao/teksi-wastewater-research/actions/runs/49574718601)
+- [INTERLIS repository documentation](https://geostandards-ch.github.io/doc_ilirepo/)
+- [INTERLIS compiler](https://www.interlis.ch/en/downloads/ili2c)
 - [Solothurn Repo Checker](https://geo.so.ch/repochecker)
-- [KGK Action Plan 2026–2027, Action 42](https://www.kgk-cgc.ch/application/files/1617/7635/3423/Aktionsplan2026_2027_DE.pdf)
+- [KGK Action 42](https://www.kgk-cgc.ch/application/files/1617/7635/3423/Aktionsplan2026_2027_DE.pdf)
+- [FSDI terms of use](https://www.geo.admin.ch/en/general-terms-of-use-fsdi)

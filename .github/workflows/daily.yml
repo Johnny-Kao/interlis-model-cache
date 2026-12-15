@@ -1,0 +1,43 @@
+name: Daily INTERLIS index sync
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'config/**'
+      - 'tests/**'
+      - '.github/workflows/daily.yml'
+permissions:
+  contents: write
+concurrency:
+  group: daily-interlis-index
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check configured indexes
+        run: python3 scripts/sync_indexes.py --report "$RUNNER_TEMP/index-report.json"
+      - name: Commit changed fingerprints only
+        run: |
+          git add state/indexes.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update INTERLIS index fingerprints'
+          git push origin HEAD:main
+      - name: Upload status report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: index-sync-report
+          path: ${{ runner.temp }}/index-report.json
+          retention-days: 30
+          if-no-files-found: warn

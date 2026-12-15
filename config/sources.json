@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/teksi/wastewater/actions/runs/48353802712/job/148481550031",
   "scope": "observed CI lookup URLs; not a verified list of all INTERLIS repositories",
-  "scheduled_sync_enabled": false,
+  "scheduled_sync_enabled": true,
   "repositories": [
     {
       "url": "http://models.geo.admin.ch/",
@@ -143,5 +143,6 @@
       "url": "https://vsa.ch/models/",
       "redistribution_review": "pending"
     }
-  ]
+  ],
+  "model_publication_enabled": false
 }
