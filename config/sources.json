@@ -1,0 +1,147 @@
+{
+  "source": "https://github.com/teksi/wastewater/actions/runs/48353802712/job/148481550031",
+  "scope": "observed CI lookup URLs; not a verified list of all INTERLIS repositories",
+  "scheduled_sync_enabled": false,
+  "repositories": [
+    {
+      "url": "http://models.geo.admin.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "http://models.geo.kgk-cgc.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "http://models.geo.zh.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "http://models.ilitools.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "http://models.interlis.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://405.sia.ch/models/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://data.geo.so.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://evd.vd.ch/geo/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://geo.so.ch/datahub/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://geo.so.ch/models/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://geo.so.ch/usabilityhub/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.admin.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.ag.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.ai.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.ar.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.be.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.bl.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.bs.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.gl.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.gr.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.kgk-cgc.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.llv.li/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.lu.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.sg.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.sh.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.sz.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.tg.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.ti.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.vs.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.geo.zg.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.gis-daten.ch/nw-ow/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.interlis.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.kgk-cgc.ch/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://models.lisag.ch/ur/",
+      "redistribution_review": "pending"
+    },
+    {
+      "url": "https://vsa.ch/models/",
+      "redistribution_review": "pending"
+    }
+  ]
+}
