@@ -25,14 +25,20 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Check configured indexes
         run: python3 scripts/sync_indexes.py --report "$RUNNER_TEMP/index-report.json"
-      - name: Commit changed index versions and fingerprints
+      - name: Update README sync summary
+        run: python3 scripts/update_readme.py --report "$RUNNER_TEMP/index-report.json"
+      - name: Commit archive changes and sync summary
         run: |
-          git add state/indexes.json
+          git add state/indexes.json README.md
           if [ -d archive/indexes ]; then git add archive/indexes; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update public INTERLIS index archive'
+          if git diff --cached --quiet -- archive/indexes state/indexes.json; then
+            git commit -m 'Refresh INTERLIS sync status'
+          else
+            git commit -m 'Update public INTERLIS index archive'
+          fi
           git push origin HEAD:main
       - name: Upload status report
         if: always()

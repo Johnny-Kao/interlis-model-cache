@@ -8,6 +8,14 @@ Independent research project; not an official INTERLIS, KGK or TEKSI service.
 
 [![Daily sync](https://github.com/Johnny-Kao/interlis-model-cache/actions/workflows/daily.yml/badge.svg)](https://github.com/Johnny-Kao/interlis-model-cache/actions/workflows/daily.yml)
 
+<!-- sync-status:start -->
+**Last checked:** 2026-12-15 16:41 UTC · [Run #49592098222](https://github.com/Johnny-Kao/interlis-model-cache/actions/runs/49592098222)
+
+| Model index sources reachable | XML indexes archived | Model sources without archive |
+| ---: | ---: | ---: |
+| 31/35 | 61/70 | 4 |
+<!-- sync-status:end -->
+
 ## How it works
 
 ```mermaid
@@ -15,7 +23,7 @@ flowchart TD
     A[35 upstream URLs] --> B[Daily fetch and validation]
     B --> C{Result}
     C -->|Changed| D[Commit new index version]
-    C -->|Unchanged| E[Skip commit]
+    C -->|Unchanged| E[Skip data update]
     C -->|Failed| F[Keep last valid copy]
 ```
 
@@ -49,7 +57,7 @@ The current archive contains public XML indexes, not a complete offline `.ili` m
 - Validation: expected INTERLIS XML structure and SHA-256; reject invalid XML and DTD/entity declarations. This is not native compiler validation.
 - Limits: four host groups in parallel, sequential requests within each group; 10-second socket timeout, 8 MiB per index, 25-minute job timeout. Same-host redirects only, no HTTPS downgrade.
 - Retry: initial request plus up to three retries for network errors and HTTP 408/429/500/502/503/504. Exponential backoff and jitter; respect short numeric Retry-After, defer longer or dated values.
-- Persistence: keep valid archived files on failure, commit only changed state/content, retain per-run JSON reports for 30 days. Each archive directory uses SHA-256 of its repository base URL. Upstream failures are warnings; infrastructure and test failures fail the job.
+- Persistence: keep valid archived files on failure, commit only changed archive/state content; refresh the README status on every completed check. Retain per-run JSON reports for 30 days. Each archive directory uses SHA-256 of its repository base URL. Upstream failures are warnings; infrastructure and test failures fail the job.
 
 | Report status | Meaning |
 | --- | --- |
