@@ -106,6 +106,9 @@ Manual run: Actions → Daily INTERLIS index sync → Run workflow. Or use `gh w
 
 The initial source inventory is based on the repository URLs observed in the TEKSI Wastewater CI log. Inclusion does not imply an official affiliation or redistribution permission. The machine-readable inventory is in [`config/sources.json`](config/sources.json).
 
+<details>
+<summary>View all 35 upstream repository URLs</summary>
+
 1. <http://models.geo.admin.ch/>
 2. <http://models.geo.kgk-cgc.ch/>
 3. <http://models.geo.zh.ch/>
@@ -141,3 +144,5 @@ The initial source inventory is based on the repository URLs observed in the TEK
 33. <https://models.kgk-cgc.ch/>
 34. <https://models.lisag.ch/ur/>
 35. <https://vsa.ch/models/>
+
+</details>
