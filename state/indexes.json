@@ -95,6 +95,22 @@
     "bytes": 1019,
     "sha256": "4d0e901b1b7db3e6487c00c626b0080557d7e7fc103b13a0c99d74c7857eaaf6"
   },
+  "https://geo.so.ch/models/ilimodels.xml": {
+    "bytes": 226899,
+    "sha256": "b843dd6f4907cc023e12a5c354aade32c4e78dced4ef2574c33ee1adac889b33"
+  },
+  "https://geo.so.ch/models/ilisite.xml": {
+    "bytes": 1876,
+    "sha256": "394d905fb53ff097f81d6b48fe3fc1fa825ee4dbd18a6a92a80c45925f2ec501"
+  },
+  "https://geo.so.ch/usabilityhub/ilimodels.xml": {
+    "bytes": 395,
+    "sha256": "997d486b6acc2db36ab8f75c4897d37c9e37dc2e6da28145636b3aa428b6f154"
+  },
+  "https://geo.so.ch/usabilityhub/ilisite.xml": {
+    "bytes": 993,
+    "sha256": "71d6e1694b2468a141c7e3e5c6c7ac8bcd845e5d9a744e2bd123cbde9989415b"
+  },
   "https://models.geo.admin.ch/ilimodels.xml": {
     "bytes": 1724281,
     "etag": "\"fb9e2ee6ba7e0e552f24f92e2f9915e3\"",
@@ -142,6 +158,14 @@
     "etag": "\"599-623e410b92d40\"",
     "last_modified": "Mon, 07 Oct 2024 14:45:00 GMT",
     "sha256": "5a9167767c5c5f3ebeec9757f0f491b39bd27cd4529d7ed2a547a09ab93084db"
+  },
+  "https://models.geo.bl.ch/ilimodels.xml": {
+    "bytes": 174936,
+    "sha256": "1d302e23445dcb35f9471f99a6397cf18435f80565158909fa3a3a3641daba73"
+  },
+  "https://models.geo.bl.ch/ilisite.xml": {
+    "bytes": 1431,
+    "sha256": "310661b20224a179b41fe622dd8b65a12d1b36f9fbf0bc9d8d401803aaa6bbf1"
   },
   "https://models.geo.bs.ch/ilimodels.xml": {
     "bytes": 63304,

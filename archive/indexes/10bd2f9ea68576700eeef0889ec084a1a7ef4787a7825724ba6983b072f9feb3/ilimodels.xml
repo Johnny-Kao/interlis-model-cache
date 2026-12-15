@@ -1,0 +1,901 @@
+<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
+    <HEADERSECTION SENDER="LISAG-20220426" VERSION="2.3">
+        <MODELS>
+            <MODEL NAME="IliRepository09" VERSION="2009-11-19" URI="mailto:ce@eisenhutinformatik.ch"/>
+        </MODELS>
+        <!-- 
+        TID schema for registered models in this repository:
+
+        ABM                  ABMXXX
+        AFJ                  AFJXXX
+        AfSt                 AfStXXX
+        AFT                  AFTXXX
+        AFU                  AFUXXX
+        AfV                  AfVXXX
+        AfWoeV               AfWoeVXXX
+        ALA                  ALAXXX
+        ARE                  AREXXX
+        ASSV                 ASSVXXX
+        JD-DS                JD-DSXXX
+        KAPO                 KAPOXXX
+        Lisag                LisagXXX
+
+
+        -->
+               <!-- 
+         Template for repository entry
+
+        	<IliRepository09.RepositoryIndex.ModelMetadata TID="ARE001">
+        		<Name>dummy</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>dir/dummy.ili</File>
+        		<Version>xxx-xx-xx</Version>
+        		<publishingDate>xxxx-xx-xx</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>dummy</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+               <Tags>xx-UR</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>http://https://webgis.lisag.ch/PDF/Datenmodelle/x.pdf</furtherInformation>
+        		<md5>hash</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+        -->
+    </HEADERSECTION>
+    <DATASECTION>
+        <IliRepository09.RepositoryIndex BID="URb1">
+
+            <!--  ===============================================  -->
+            <!--  Amt für Bevölkerungsschutz und Militär [ABM]     -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ABM001">
+        		<Name>Schutzbautenkataster_UR_V1</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>ABM/Schutzbautenkataster_UR_V1.ili</File>
+        		<Version>2024-07-10</Version>
+        		<publishingDate>2024-07-10</publishingDate>
+                <dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>GeometryCHLV95_V1</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+                <Tags>4-UR</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schutzbautenkataster_UR_V1.pdf</furtherInformation>
+        		<md5>ffb5848aa966f356c2e52f5ca924106c</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Forst und Jagd [AFJ]                     -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ001">
+        		<Name>Waldgrenzen_UR_V1_02_LV95</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFJ/replaced/Waldgrenzen_UR_V1_02_LV95.ili</File>
+        		<Version>2018-07-01</Version>
+        		<publishingDate>2018-07-01</publishingDate>
+                <Tags>173</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/T-Geodatmod-NP_Doku_141111.pdf</furtherInformation>
+        		<md5>93d43b6e798ca6e16aa1b73ba540e11a</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ002">
+        		<Name>Waldgrenzen_UR_V1_03_LV95</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFJ/replaced/Waldgrenzen_UR_V1_03_LV95.ili</File>
+        		<Version>2022-05-17</Version>
+        		<publishingDate>2022-05-18</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>CHAdminCodes_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>InternationalCodes_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>LocalisationCH_V1</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+                <Tags>173</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/T-Geodatmod-NP_Doku_141111.pdf</furtherInformation>
+        		<md5>b4314a1aee2faa83bb936a0119ae5637</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ003">
+        		<Name>Jagdbanngebiete_kantonal_UR_V1</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFJ/Jagdbanngebiete_kantonal_UR_V1.ili</File>
+        		<Version>2022-10-03</Version>
+        		<publishingDate>2024-04-01</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>GeometryCHLV95_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>Units</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>LocalisationCH_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>Jagdbanngebiete_Codelisten_V2</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+                <Tags>168.1,168.2</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Jagdbanngebiete_kantonal_UR_V1.pdf</furtherInformation>
+        		<md5>df88621951bd23ad3ea1bbdc6f160935</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ004">
+                <Name>Waldgrenzen_UR_V2</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFJ/Waldgrenzen_UR_V2.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>157</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Waldgrenzen_UR_V2.pdf</furtherInformation>
+                <md5>1674d51cc85abef49a87fcfffd259cf7</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ005">
+                <Name>Waldreservat_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFJ/replaced/Waldreservat_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>Waldreservate_Codelisten_V1_1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>160</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Waldreservat_UR_V1.pdf</furtherInformation>
+                <md5>9276921276341d12af9b466939861549</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ006">
+                <Name>Waldreservate_UR_V1_1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFJ/Waldreservate_UR_V1_1.ili</File>
+                <Version>2025-04-03</Version>
+                <publishingDate>2025-04-03</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>160</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Waldreservat_UR_V1_1.pdf</furtherInformation>
+                <md5>d6022173fc9fd0a91fbab4d3f454ad16</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFJ007">
+                <Name>Rodungen_UR_V1_0</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFJ/Rodungen_UR_V1_0.ili</File>
+                <Version>2026-03-23</Version>
+                <publishingDate>2026-05-21</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>LocalisationCH_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>185.1</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Rodungen_UR_V1_0.pdf</furtherInformation>
+                <md5>e041c6e122f84d551095b7bdf9c11b5a</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Steuern [AfSt]                           -->
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Tiefbau [AFT]                            -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFT001">
+                <Name>DM_Strassen_UR_V1_LV95</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFT/DM_Strassen_UR_V1_LV95.ili</File>
+                <Version>2014-09-23</Version>
+                <publishingDate>2014-09-23</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CoordSys</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>41-UR,43-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Strassen_UR_UML.pdf</furtherInformation>
+                <md5>6599c073d9e7f9ec4e9740336a3b1b14</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFT002">
+        		<Name>Strassenverkehrssignalisation_UR_V1</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFT/Strassenverkehrssignalisation_UR_V1.ili</File>
+        		<Version>2023-04-21</Version>
+        		<publishingDate>2024-04-01</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>GeometryCHLV95_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>CatalogueObjects_V1</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+                <Tags>53-UR</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Strassenverkehrssignalisation_UR_V1.pdf</furtherInformation>
+        		<md5>584d88bf32212f273349acd8faad0dec</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFT003">
+        		<Name>Gewaesserkataster_UR_V1_0</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFT/Gewaesserkataster_UR_V1_0.ili</File>
+        		<Version>2026-02-23</Version>
+        		<publishingDate>2026-02-23</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>GeometryCHLV95_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>Units</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+                <Tags>21-UR,22-UR,30-UR</Tags>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Gewaesserkataster_UR_V1_0.pdf</furtherInformation>
+        		<md5>8f3ba34393460d55de6d4d9c0712270f</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFT004">
+        		<Name>Gewaessernetz_UR_V1_0</Name>
+        		<SchemaLanguage>ili2_3</SchemaLanguage>
+        		<File>AFT/Gewaessernetz_UR_V1_0.ili</File>
+        		<Version>2025-10-10</Version>
+        		<publishingDate>2025-10-10</publishingDate>
+        		<dependsOnModel>
+        		  <IliRepository09.ModelName_>
+        		    <value>GeometryCHLV95_V1</value>
+        		  </IliRepository09.ModelName_>
+                  <IliRepository09.ModelName_>
+        		    <value>Units</value>
+        		  </IliRepository09.ModelName_>
+        		</dependsOnModel>
+        		<Issuer>https://webgis.lisag.ch/models/</Issuer>
+        		<technicalContact>mailto:mail@lisag.ch</technicalContact>
+        		<furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Gewaessernetz_UR_V1_0.pdf</furtherInformation>
+        		<md5>4324a0b1f74fbda83389274ab2597266</md5>
+        	</IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Umwelt [AFU]                             -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFU001">
+                <Name>Gewaesserraum_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFU/Gewaesserraum_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>190</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Gewaesserraum_UR_V1.pdf</furtherInformation>
+                <md5>e752bd6e2361d3fc7b06e3dc1f31404f</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFU002">
+                <Name>PlanerischerGewaesserschutz_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFU/PlanerischerGewaesserschutz_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>130,131,132</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_PlanerischerGewaesserschutz_UR_V1.pdf</furtherInformation>
+                <md5>f53cfa9e2697d9dfcc9fcb8e185e8138</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFU003">
+                <Name>Entsorgungsrouten_Siedlungsabfaelle_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFU/Entsorgungsrouten_Siedlungsabfaelle_UR_V1.ili</File>
+                <Version>2026-02-09</Version>
+                <publishingDate>2026-02-09</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CoordSys</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>35-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Entsorgungsrouten_Siedlungsabfaelle_UR_V1.pdf</furtherInformation>
+                <md5>bdae4f8285851a2cc76628adde90f5a4</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFU004">
+                <Name>DM_Tank_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFU/DM_Tank_UR_V1.ili</File>
+                <Version>2014-09-24</Version>
+                <publishingDate>2024-01-31</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CoordSys</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV03_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>35-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Tank_UR_V1.pdf</furtherInformation>
+                <md5>666fe92daec2cd4dafe245494adf0d50</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AFU005">
+                <Name>KbS_V1_5_UR_V1_0</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AFU/KbS_V1_5_UR_V1_0.ili</File>
+                <Version>2026-04-02</Version>
+                <publishingDate>2026-04-02</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>KbS_V1_5</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>114.2</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_KbS_V1_5_UR_V1_0.pdf</furtherInformation>
+                <md5>a7a9e13f018e457370bdd53c5c5758cc</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+            
+            <!--  ===============================================  -->
+            <!--  Amt für Volksschulen  [AfV]                      -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="AfV001">
+                <Name>Schulkreise_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>AfV/Schulkreise_UR_V1.ili</File>
+                <Version>2025-05-08</Version>
+                <publishingDate>2025-05-08</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>9-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schulkreise_UR_V1.pdf</furtherInformation>
+                <md5>5c43f391083b71991bf1ec8eb8194865</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Wirtschaft und öffentlichen Verkehr  [AfWoeV] -->
+
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Landwirtschaft [ALA]                     -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ALA001">
+                <Name>Seilbahnen_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ALA/Seilbahnen_UR_V1.ili</File>
+                <Version>2026-02-13</Version>
+                <publishingDate>2026-02-13</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>57-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Seilbahnen_UR_V1.pdf</furtherInformation>
+                <md5>b2c1020776b11ed1b532c44a4c9911a3</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ALA002">
+                <Name>Bodenverbesserungsgenossenschaften_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ALA/Bodenverbesserungsgenossenschaften_UR_V1.ili</File>
+                <Version>2022-06-08</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>7-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/ALA/DM_Bodenverbesserungsgenossenschaften_UR_V1.pdf</furtherInformation>
+                <md5>60b2003e6e4eff51f430f11cf29269dc</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ALA003">
+                <Name>Landwirtschaftlicher_Naturschutz_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ALA/Landwirtschaftlicher_Naturschutz_UR_V1.ili</File>
+                <Version>2025-04-17</Version>
+                <publishingDate>2025-04-17</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>11-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Landwirtschaftlicher_Naturschutz_UR_V1.pdf</furtherInformation>
+                <md5>199ecc8fc63f4b1165719cc07558ccdb</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Raumentwicklung [ARE]                    -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE001">
+                <Name>Laermempfindlichkeitsstufen_UR_V1_01_LV95</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/replaced/Laermempfindlichkeitsstufen_UR_V1_01_LV95.ili</File>
+                <Version>2014-06-02</Version>
+                <publishingDate>2014-06-02</publishingDate>
+                <Tags>145,14-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/T-Geodatmod-NP_Doku_141111.pdf</furtherInformation>
+                <md5>aaf6c6e19b3dcd33e197889dc1d6bdd0</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE002">
+                <Name>Nutzungsplanung_UR_V1_02_LV95</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/replaced/Nutzungsplanung_UR_V1_02_LV95.ili</File>
+                <Version>2018-07-01</Version>
+                <publishingDate>2018-07-01</publishingDate>
+                <Tags>73,14-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/T-Geodatmod-NP_Doku_141111.pdf</furtherInformation>
+                <md5>551249a947e8806c3a2a9cded741274c</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE003">
+                <Name>Waldabstandslinien_UR_V1_01_LV95</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/replaced/Waldabstandslinien_UR_V1_01_LV95.ili</File>
+                <Version>2014-06-02</Version>
+                <publishingDate>2014-06-02</publishingDate>
+                <Tags>159,14-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/T-Geodatmod-NP_Doku_141111.pdf</furtherInformation>
+                <md5>ac441eab5018327185e1ad54cb6c01f0</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE004">
+                <Name>Baulinien_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Baulinien_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>15-UR,61-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Baulinien_UR_V1.pdf</furtherInformation>
+                <md5>384bbb76e7b6658fd430abf663091731</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE005">
+                <Name>Bausperren_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Bausperren_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>19-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Bausperren_UR_V1.pdf</furtherInformation>
+                <md5>ef9078f87c80659f17d5dc76e6838fbe</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+            
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE006">
+                <Name>Laermempfindlichkeitsstufen_UR_V2</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Laermempfindlichkeitsstufen_UR_V2.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>145</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Laermempfindlichkeitsstufen_UR_V2.pdf</furtherInformation>
+                <md5>e5e0389609252443ee0c6d11ca7a376a</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE007">
+                <Name>Nutzungsplanung_UR_V2</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Nutzungsplanung_UR_V2.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>73A,73B</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/ARE/DM_Nutzungsplanung_UR_V2.pdf</furtherInformation>
+                <md5>d8688cca09649691023ace5f9e9b5f09</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE008">
+                <Name>Planungszonen_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Planungszonen_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>76A,76B</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Planungszonen_UR_V1.pdf</furtherInformation>
+                <md5>e074680b1d2f347b76dccdb4ea9c4d80</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE009">
+                <Name>Quartierplaene_Quartiergestaltungsplaene_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Quartierplaene_Quartiergestaltungsplaene_UR_V1.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>76A,76B</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/ARE/DM_Quartierplaene_Quartiergestaltungsplaene_UR_V1.pdf</furtherInformation>
+                <md5>b59b30e832ee4ca3f94d58e4e173764c</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE010">
+                <Name>Schutzmassnahmen_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Schutzmassnahmen_UR_V1.ili</File>
+                <Version>2024-12-18</Version>
+                <publishingDate>2024-12-18</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>65-UR,66-UR,67-UR,68-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schutzmassnahmen_UR_V1.pdf</furtherInformation>
+                <md5>1ef2e2c5160bef3c54943e19b3980796</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE011">
+                <Name>Waldabstandslinien_UR_V2</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Waldabstandslinien_UR_V2.ili</File>
+                <Version>2024-01-26</Version>
+                <publishingDate>2024-04-01</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>OEREB_Basis_UR_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>65-UR,66-UR,67-UR,68-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Waldabstandslinien_UR_V2.pdf</furtherInformation>
+                <md5>08d2fdd7bf5b51f2a84acc12410db83f</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE012">
+                <Name>Schutzinventar_intern_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Schutzinventar_intern_UR_V1.ili</File>
+                <Version>2026-02-27</Version>
+                <publishingDate>2026-02-27</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>62-UR,63-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schutzinventar_intern_UR_V1.pdf</furtherInformation>
+                <md5>df9b733f82e703b607aeb5d8ffd8ee80</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ARE013">
+                <Name>Schutzinventar_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ARE/Schutzinventar_UR_V1.ili</File>
+                <Version>2026-03-02</Version>
+                <publishingDate>2026-03-02</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>CatalogueObjects_V1</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>62-UR,63-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schutzinventar_UR_V1.pdf</furtherInformation>
+                <md5>1d2d93e11bbafc66aa05ee26f8840ce9</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <!--  ===============================================  -->
+            <!--  Amt für Strassen- und Schiffsverkehr [ASSV]      -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="ASSV001">
+                <Name>Schiffsstandplaetze_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>ASSV/Schiffsstandplaetze_UR_V1.ili</File>
+                <Version>2024-08-26</Version>
+                <publishingDate>2024-09-05</publishingDate>
+				<dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>55-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_Schiffsstandplaetze_UR_V1.pdf</furtherInformation>
+                <md5>2c2dab493acbe6d872c703770e79de3c</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+
+            <!--  ===============================================  -->
+            <!--  Amt für Justiz [JD-DS]                           -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="JD-DS001">
+                <Name>DM_VEinh_UR_V2</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>JD-DS/replaced/DM_VEinh_UR_V2.ili</File>
+                <Version>2015-05-08</Version>
+                <publishingDate>2022-04-26</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CoordSys</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>2-UR,9-UR,13-UR,26-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_VEinh_UR_V2.pdf</furtherInformation>
+                <md5>23747d85826344e913c35fe836be36e4</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata> 
+
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="JD-DS002">
+                <Name>VEinh_UR_V2_1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>JD-DS/VEinh_UR_V2_1.ili</File>
+                <Version>2022-04-26</Version>
+                <publishingDate>2022-04-26</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>Units</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>CoordSys</value>
+                    </IliRepository09.ModelName_>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Tags>2-UR,9-UR,13-UR,26-UR</Tags>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_VEinh_UR_V2_1.pdf</furtherInformation>
+                <md5>53029a167c758dd44bc56aa883ea065e</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+
+            <!--  ===============================================  -->
+            <!--  Kantonspolizei [KAPO]                            -->
+
+
+
+            <!--  ===============================================  -->
+            <!--  Lisag [Lisag]                                    -->
+            <IliRepository09.RepositoryIndex.ModelMetadata TID="Lisag001">
+                <Name>OEREB_Basis_UR_V1</Name>
+                <SchemaLanguage>ili2_3</SchemaLanguage>
+                <File>Lisag/OEREB_Basis_UR_V1.ili</File>
+                <Version>2025-04-02</Version>
+                <publishingDate>2025-04-02</publishingDate>
+                <dependsOnModel>
+                    <IliRepository09.ModelName_>
+                        <value>GeometryCHLV95_V1</value>
+                    </IliRepository09.ModelName_>
+                </dependsOnModel>
+                <Issuer>https://webgis.lisag.ch/models/</Issuer>
+                <technicalContact>mailto:mail@lisag.ch</technicalContact>
+                <furtherInformation>https://webgis.lisag.ch/PDF/Datenmodelle/DM_OEREB_Basis_UR_V1.pdf</furtherInformation>
+                <md5>ec8f775b4f2c2e5782ba4e53b58eb72c</md5>
+            </IliRepository09.RepositoryIndex.ModelMetadata>
+            
+            
+        </IliRepository09.RepositoryIndex>
+    </DATASECTION>
+</TRANSFER>
