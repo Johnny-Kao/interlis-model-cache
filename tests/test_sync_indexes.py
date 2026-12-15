@@ -1,5 +1,7 @@
 import unittest
-from scripts.sync_indexes import check, validate_xml
+import tempfile
+from pathlib import Path
+from scripts.sync_indexes import check, validate_xml, archive_check, archive_path
 XML = b'<TRANSFER><HEADERSECTION><MODELS><MODEL NAME="IliRepository09"/></MODELS></HEADERSECTION><DATASECTION/></TRANSFER>'
 NAME = "ilimodels.xml"
 URL = "https://example.invalid/ilimodels.xml"
@@ -37,8 +39,9 @@ class SyncTests(unittest.TestCase):
 
     def test_no_store(self):
         a, report = check(URL, NAME, {"sha256": "old"}, lambda *_: (200, {"Cache-Control": "no-store"}, XML))
-        self.assertEqual(a, {})
-        self.assertEqual(report["status"], "checked_not_cached")
+        self.assertEqual(a["bytes"], len(XML))
+        self.assertNotIn("etag", a)
+        self.assertEqual(report["status"], "changed")
 
     def test_invalid_xml(self):
         a, report = check(URL, NAME, {"sha256": "old"}, lambda *_: (200, {}, b"<html/>"))
@@ -77,7 +80,7 @@ class SyncTests(unittest.TestCase):
     def test_optional_site_missing_with_no_store(self):
         a, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
                           {"sha256": "old"}, lambda *_: (404, {"Cache-Control": "no-store"}, b""))
-        self.assertEqual(a, {})
+        self.assertEqual(a, {"sha256": "old"})
         self.assertEqual(report["status"], "optional_missing")
 
     def test_optional_site_recovers(self):
@@ -85,6 +88,42 @@ class SyncTests(unittest.TestCase):
         _, report = check("https://example.invalid/ilisite.xml", "ilisite.xml",
                           {}, lambda *_: (200, {}, xml))
         self.assertEqual(report["status"], "changed")
+
+    def test_archive_bootstrap_ignores_orphan_validators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def fetch(url, prior):
+                self.assertEqual(prior, {})
+                return 200, {"Cache-Control": "no-store", "ETag": "tag"}, XML
+            a, report = archive_check("https://example.invalid/", NAME,
+                                      {"sha256": "old", "etag": "old"}, root, fetch)
+            self.assertTrue(report["archive_available"])
+            self.assertEqual(archive_path(root, "https://example.invalid/", NAME).read_bytes(), XML)
+            self.assertNotIn("etag", a)
+
+    def test_archive_private_index_and_304(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = "https://example.invalid/"
+            a, report = archive_check(base, NAME, {}, root,
+                                      lambda *_: (200, {"Cache-Control": "private"}, XML))
+            self.assertTrue(report["archive_available"])
+            self.assertNotIn("etag", a)
+            b, report = archive_check(base, NAME, a, root,
+                                      lambda *_: (200, {}, XML))
+            self.assertEqual(a, b)
+            self.assertTrue(report["archive_available"])
+
+    def test_archive_preserves_last_good_on_invalid_response(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = "https://example.invalid/"
+            a, _ = archive_check(base, NAME, {}, root, lambda *_: (200, {"ETag": "tag"}, XML))
+            b, report = archive_check(base, NAME, a, root, lambda *_: (200, {}, b"<html/>"))
+            self.assertEqual(a, b)
+            self.assertEqual(report["status"], "stale")
+            self.assertTrue(report["archive_available"])
+            self.assertEqual(archive_path(root, base, NAME).read_bytes(), XML)
 
 if __name__ == "__main__":
     unittest.main()

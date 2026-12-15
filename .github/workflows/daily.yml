@@ -25,13 +25,14 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Check configured indexes
         run: python3 scripts/sync_indexes.py --report "$RUNNER_TEMP/index-report.json"
-      - name: Commit changed fingerprints only
+      - name: Commit changed index versions and fingerprints
         run: |
           git add state/indexes.json
+          if [ -d archive/indexes ]; then git add archive/indexes; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update INTERLIS index fingerprints'
+          git commit -m 'Update public INTERLIS index archive'
           git push origin HEAD:main
       - name: Upload status report
         if: always()

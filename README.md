@@ -10,7 +10,7 @@ Previous TEKSI experiments: 153/175 successful metadata checks across 35 observe
 
 ## Current status
 
-**Active:** daily index change detection and availability reporting for 35 configured repository URLs, including both `ilisite.xml` and `ilimodels.xml`. The workflow retains fingerprints and HTTP validators when allowed. It does not publish raw third-party XML or model files.
+**Active:** daily index change detection and availability reporting for 35 configured repository URLs, including both `ilisite.xml` and `ilimodels.xml`. The workflow archives validated anonymous public index XML under `archive/indexes/`, with source-linked fingerprints. HTTP cache directives are recorded separately; restrictive responses are fetched afresh rather than using their HTTP validators. Full `.ili` model files are not published by this workflow.
 
 **Not yet active:** a downloadable, validated model snapshot. Redistribution and cache policy reviews remain pending. A fingerprint is not a cached model, and cannot replace a model repository for CI. No production integration or upstream changes have been made.
 
@@ -33,7 +33,7 @@ flowchart TD
     D --> K
 ```
 
-The active workflow implements the index check and fingerprint state only; model download, native validation and publication are subsequent implementation gates.
+The active workflow implements index checking, fingerprint state and persistent index archives. Complete model snapshots, native validation and publication are subsequent implementation gates.
 
 ## Source inventory and scope
 
@@ -47,11 +47,11 @@ The active workflow implements the index check and fingerprint state only; model
 Runs at 03:17 UTC (04:17 CET / 05:17 CEST), on manual dispatch, and on main changes to workflow/config/code/tests. GitHub schedules are best effort. One concurrent run, up to four host groups in parallel, with sequential requests within each host group.
 
 1. Run offline regression tests.
-2. Fetch the two public XML indexes with HTTP conditional requests when a previous validator exists. Use ETag preferentially, otherwise Last-Modified.
+2. Fetch the two anonymous public XML indexes. Use ETag or Last-Modified when a verified archived copy and permitted validator exist; otherwise fetch the full response.
 3. HTTP 304 retains the previous fingerprint. HTTP 200 is parsed, checked for the expected INTERLIS index type and hashed with SHA-256. Unchanged bytes do not change the tracked state.
 4. Transient HTTP 408/429/5xx (500, 502, 503, 504), network and timeout failures get up to three retries after the initial attempt, with exponential backoff and jitter. Respect short numeric Retry-After values; defer long or date-form Retry-After responses. Other HTTP errors and invalid XML are not retried.
 5. Preserve the previous permitted fingerprint on failure. A 404 for the optional `ilisite.xml` topology index is `optional_missing`, not a model-index failure; continue checking `ilimodels.xml` independently. Other failures remain `stale` or `unavailable`. A retained fingerprint is not a usable snapshot. Recheck optional indexes on every run.
-6. Commit only changed fingerprint state, not daily timestamps or raw contents. Upload the per-run JSON status report as a 30-day Actions artifact. Upstream issues produce warnings; script/test/infrastructure failures fail the job.
+6. Commit changed validated index files and fingerprint state only, without daily timestamps. Keep the previous valid archived file when the current request fails. The archive is versioned source material, not a transparent HTTP cache. Upload the per-run JSON status report as a 30-day Actions artifact. Upstream issues produce warnings; script/test/infrastructure failures fail the job.
 
 Each HTTP request has a 10-second socket timeout and each index is limited to 8 MiB. The job has a 25-minute hard timeout. No credentials or non-public endpoints are used.
 
@@ -61,14 +61,13 @@ Each HTTP request has a 10-second socket timeout and each index is limited to 8 
 | --- | --- |
 | changed | Valid-looking index, new fingerprint |
 | unchanged | 304 or identical hash |
-| checked_not_cached | Response restricts shared caching; no persistent fingerprint/validator |
 | stale | Check failed, previous permitted fingerprint retained |
 | unavailable | Check failed, no permitted previous fingerprint |
 | optional_missing | `ilisite.xml` returned HTTP 404; no topology information available, model index handled independently |
 
 For example, Valais (VS) returned HTTP 404 for `ilisite.xml` but a valid `ilimodels.xml` with nine model records in the [compatibility diagnostic](https://github.com/Johnny-Kao/interlis-model-cache/actions/runs/49589197191). The distinction follows [ili2c repository traversal](https://github.com/claeis/ili2c/blob/cbccff35fc98fdfa370e42e3bb39bb4edd70a658/src/main/java/ch/interlis/ilirepository/impl/RepositoryVisitor.java#L104-L129). A previous topology fingerprint retained after a 404 is historical, not proof of current availability.
 
-The XML checks are structural sanity checks, not schema or compiler validation. Upstream HTTP success alone does not establish model correctness. A response marked private or no-store is not retained in shared state. The status report records only operational observations, not response bodies.
+The XML checks are structural sanity checks, not schema or compiler validation. Upstream HTTP success alone does not establish model correctness. Cache-Control headers are recorded; `private` and `no-store` disable HTTP validator reuse but do not by themselves determine whether publicly provided index metadata can be archived. Each report indicates whether a verified archived copy exists. The report itself contains no response bodies.
 
 ## Model snapshot design / publication gate
 
@@ -87,7 +86,8 @@ Do not use a snapshot from this repository until this gate is implemented and a 
 | `config/sources.json` | Source inventory and redistribution review status |
 | `scripts/sync_indexes.py` | Standard-library index check, validators, retry, fingerprint |
 | `tests/test_sync_indexes.py` | Offline regression tests |
-| `state/indexes.json` | Generated permitted index fingerprints |
+| `state/indexes.json` | Generated index fingerprints keyed by source URL |
+| `archive/indexes/` | Versioned public XML indexes, namespaced by SHA-256 of the repository base URL |
 | `.github/workflows/daily.yml` | Schedule, tests, publication of state and status artifact |
 
 Local tests: `python3 -m unittest discover -s tests -v`.
@@ -108,6 +108,8 @@ Manual run: Actions → Daily INTERLIS index sync → Run workflow. Or use `gh w
 ## Upstream repository URLs (35)
 
 The initial source inventory is based on the repository URLs observed in the TEKSI Wastewater CI log. Inclusion does not imply an official affiliation or redistribution permission. The machine-readable inventory is in [`config/sources.json`](config/sources.json).
+
+All third-party material remains subject to its original rights and terms. If you believe any archived material infringes your rights or should not be redistributed, please [contact the maintainer](https://github.com/Johnny-Kao/interlis-model-cache/issues/new) with the source URL and relevant details so it can be reviewed and, where appropriate, removed. This notice does not replace the applicable license or grant redistribution rights.
 
 <details>
 <summary>View all 35 upstream repository URLs</summary>
