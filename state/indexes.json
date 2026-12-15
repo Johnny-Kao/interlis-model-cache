@@ -1,0 +1,298 @@
+{
+  "http://models.geo.admin.ch/ilimodels.xml": {
+    "bytes": 1724281,
+    "etag": "\"fb9e2ee6ba7e0e552f24f92e2f9915e3\"",
+    "last_modified": "Fri, 11 Dec 2026 10:31:52 GMT",
+    "sha256": "f96c3faef2b852f4c1a8016aae6de2d2cc493ab129f6c523092db711530b4066"
+  },
+  "http://models.geo.admin.ch/ilisite.xml": {
+    "bytes": 1201,
+    "etag": "\"5ec1a9c9d1e54c6458a2e956b50f4f1d\"",
+    "last_modified": "Tue, 10 Jan 2023 06:55:37 GMT",
+    "sha256": "6a4b66bb3408179224c2ae3b4f2ccbbcb0643c295cc5d9e597fc1d55c2f7625e"
+  },
+  "http://models.geo.kgk-cgc.ch/ilimodels.xml": {
+    "bytes": 39567,
+    "etag": "\"9a8f-65e7e8c226de3\"",
+    "last_modified": "Fri, 23 Oct 2026 09:24:30 GMT",
+    "sha256": "b774652da8ed3d61d4e45a8219990488eabb9a2334034fec490e85326e85ab14"
+  },
+  "http://models.geo.kgk-cgc.ch/ilisite.xml": {
+    "bytes": 3357,
+    "etag": "\"d1d-661b55bd4b543\"",
+    "last_modified": "Thu, 03 Dec 2026 07:03:37 GMT",
+    "sha256": "100220e4ce8d6464a925b18c70512fa3dc04d75db8f36c6ea60da9815ed68de4"
+  },
+  "http://models.geo.zh.ch/ilimodels.xml": {
+    "bytes": 54433,
+    "etag": "W/\"d4a1-65b0cbdc7ff80-gzip\"",
+    "last_modified": "Wed, 09 Sep 2026 13:22:22 GMT",
+    "sha256": "378576f08de2fed47d450a5f690e5e3581129d6cf65f8888fcf91939c61705b1"
+  },
+  "http://models.geo.zh.ch/ilisite.xml": {
+    "bytes": 977,
+    "etag": "W/\"3d1-5c104b36f5080-gzip\"",
+    "last_modified": "Wed, 28 Apr 2021 09:06:58 GMT",
+    "sha256": "27fed9586aa380968a5bb8537b447a0d0b3f2998ddf3016096ecfe73515f06ee"
+  },
+  "http://models.ilitools.ch/ilimodels.xml": {
+    "bytes": 2500,
+    "etag": "\"6a8fe24f-9c4\"",
+    "last_modified": "Thu, 27 Aug 2026 07:07:59 GMT",
+    "sha256": "ffc49c558f847c16d4035824ab1fd668a04ddd6c411beef1d73729162d59f5ef"
+  },
+  "http://models.ilitools.ch/ilisite.xml": {
+    "bytes": 987,
+    "etag": "\"6a117b40-3db\"",
+    "last_modified": "Sat, 23 May 2026 10:02:40 GMT",
+    "sha256": "7b21adc62f018c3fe66e42ab20ebc16fc0d301a978b6e26a9805cbf8a62a19da"
+  },
+  "http://models.interlis.ch/ilimodels.xml": {
+    "bytes": 55800,
+    "etag": "\"d9f8-65c350a5f818e\"",
+    "last_modified": "Thu, 24 Sep 2026 06:52:17 GMT",
+    "sha256": "2defccf0152978dd2a5b46bc4fa95ca818bb3a66813f5fb99d89c1fb54507853"
+  },
+  "http://models.interlis.ch/ilisite.xml": {
+    "bytes": 1559,
+    "etag": "\"617-6527969c8fa4d\"",
+    "last_modified": "Sat, 23 May 2026 10:14:39 GMT",
+    "sha256": "27845ecacfbb72c0c584ecbd99295def618f0af22cf939a6a5fbb5b2800b81ac"
+  },
+  "https://405.sia.ch/models/ilimodels.xml": {
+    "bytes": 155805,
+    "etag": "\"688b29fe-2609d\"",
+    "last_modified": "Thu, 31 Jul 2025 08:31:58 GMT",
+    "sha256": "38a2d80c1f2396f3ea1422a8582e6e3495d714732ca501f69a14324fa2e81a57"
+  },
+  "https://405.sia.ch/models/ilisite.xml": {
+    "bytes": 1328,
+    "etag": "\"688bc739-530\"",
+    "last_modified": "Thu, 31 Jul 2025 19:42:49 GMT",
+    "sha256": "c5ccf21bdaf6b8a4be1a8e471b7625a0a622bd1588ff5463b1f4f9c598b94758"
+  },
+  "https://data.geo.so.ch/ilimodels.xml": {
+    "bytes": 395,
+    "sha256": "997d486b6acc2db36ab8f75c4897d37c9e37dc2e6da28145636b3aa428b6f154"
+  },
+  "https://data.geo.so.ch/ilisite.xml": {
+    "bytes": 996,
+    "sha256": "8267eb4a4afdbc7d40f3b5424f90f1f0b0742ab9feac0d19981503558ccf3ad0"
+  },
+  "https://evd.vd.ch/geo/ilimodels.xml": {
+    "bytes": 113217,
+    "sha256": "b2a3ceaaafb6e38c52aae020294bd2cc3c4b18595b09ee6816d3225535500fe0"
+  },
+  "https://evd.vd.ch/geo/ilisite.xml": {
+    "bytes": 1213,
+    "sha256": "2575ead60bcbbe4c1e67db71111ed68219c76a4e7374003bcdfe98fd7155a75c"
+  },
+  "https://geo.so.ch/datahub/ilimodels.xml": {
+    "bytes": 395,
+    "sha256": "997d486b6acc2db36ab8f75c4897d37c9e37dc2e6da28145636b3aa428b6f154"
+  },
+  "https://geo.so.ch/datahub/ilisite.xml": {
+    "bytes": 1019,
+    "sha256": "4d0e901b1b7db3e6487c00c626b0080557d7e7fc103b13a0c99d74c7857eaaf6"
+  },
+  "https://models.geo.admin.ch/ilimodels.xml": {
+    "bytes": 1724281,
+    "etag": "\"fb9e2ee6ba7e0e552f24f92e2f9915e3\"",
+    "last_modified": "Fri, 11 Dec 2026 10:31:52 GMT",
+    "sha256": "f96c3faef2b852f4c1a8016aae6de2d2cc493ab129f6c523092db711530b4066"
+  },
+  "https://models.geo.admin.ch/ilisite.xml": {
+    "bytes": 1201,
+    "etag": "\"5ec1a9c9d1e54c6458a2e956b50f4f1d\"",
+    "last_modified": "Tue, 10 Jan 2023 06:55:37 GMT",
+    "sha256": "6a4b66bb3408179224c2ae3b4f2ccbbcb0643c295cc5d9e597fc1d55c2f7625e"
+  },
+  "https://models.geo.ag.ch/ilimodels.xml": {
+    "bytes": 4591,
+    "etag": "\"1dd66eff4b99bef\"",
+    "last_modified": "Wed, 28 Oct 2026 15:21:08 GMT",
+    "sha256": "9ace9acb1a0f85baff1f0c56610596784de5ff971ecfe602e0d4517ac4882d2c"
+  },
+  "https://models.geo.ag.ch/ilisite.xml": {
+    "bytes": 830,
+    "etag": "\"1dd23e1cc1c3cbe\"",
+    "last_modified": "Tue, 04 Aug 2026 07:20:59 GMT",
+    "sha256": "dc5467811ee38966b430403bcd513dc1e9eaca0e7d4909fd3fe72a72e0e5059a"
+  },
+  "https://models.geo.ai.ch/ilimodels.xml": {
+    "bytes": 52543,
+    "etag": "W/\"cd3f-65f9da64f8f40-gzip\"",
+    "last_modified": "Fri, 06 Nov 2026 15:56:05 GMT",
+    "sha256": "9dae09cb5682412763d992659a7bc9f5c4cf6b41da45715fbf900b15a042627e"
+  },
+  "https://models.geo.ai.ch/ilisite.xml": {
+    "bytes": 1018,
+    "etag": "W/\"3fa-5becfebf89d80-gzip\"",
+    "last_modified": "Wed, 31 Mar 2021 07:18:30 GMT",
+    "sha256": "c74440989bf4739445c910053d724f57f4284746724c247339e47ea76c435cd9"
+  },
+  "https://models.geo.ar.ch/ilimodels.xml": {
+    "bytes": 41827,
+    "etag": "\"a363-6620882bd5958\"",
+    "last_modified": "Mon, 07 Dec 2026 10:15:52 GMT",
+    "sha256": "bb5703168ffb9537c28d708082eb7b9c02c5d700b78a3d208368b863e22a23f5"
+  },
+  "https://models.geo.ar.ch/ilisite.xml": {
+    "bytes": 1433,
+    "etag": "\"599-623e410b92d40\"",
+    "last_modified": "Mon, 07 Oct 2024 14:45:00 GMT",
+    "sha256": "5a9167767c5c5f3ebeec9757f0f491b39bd27cd4529d7ed2a547a09ab93084db"
+  },
+  "https://models.geo.bs.ch/ilimodels.xml": {
+    "bytes": 63304,
+    "etag": "\"6b1116b2-f748\"",
+    "last_modified": "Thu, 03 Dec 2026 07:13:54 GMT",
+    "sha256": "e3ce0224480b61a45748b0d64429aa47eca37b7f80f33e6ae7d9872498524910"
+  },
+  "https://models.geo.bs.ch/ilisite.xml": {
+    "bytes": 896,
+    "etag": "\"6b1116b2-380\"",
+    "last_modified": "Thu, 03 Dec 2026 07:13:54 GMT",
+    "sha256": "82eb6d509d28db087a4e9bc0553564bd89cde7cfcd04ddcf18e8bacd520fcd0a"
+  },
+  "https://models.geo.gl.ch/ilimodels.xml": {
+    "bytes": 47171,
+    "etag": "\"6809c7be-b843\"",
+    "last_modified": "Thu, 24 Apr 2025 05:10:22 GMT",
+    "sha256": "dbac468776d5da97f2c19a7f167698a51de9fdc61d1398a0b5a0e7a139d8c5bd"
+  },
+  "https://models.geo.gr.ch/ilimodels.xml": {
+    "bytes": 14005,
+    "sha256": "881dc3a4f341292f594310489eca8746eab1582277f6b9578f97e58abbc88cb6"
+  },
+  "https://models.geo.gr.ch/ilisite.xml": {
+    "bytes": 1089,
+    "sha256": "77b34d414fefbe928b0482fcfc0964107004f16368e478e4ccd1acfcd7512557"
+  },
+  "https://models.geo.kgk-cgc.ch/ilimodels.xml": {
+    "bytes": 39567,
+    "etag": "\"9a8f-65e7e8c226de3\"",
+    "last_modified": "Fri, 23 Oct 2026 09:24:30 GMT",
+    "sha256": "b774652da8ed3d61d4e45a8219990488eabb9a2334034fec490e85326e85ab14"
+  },
+  "https://models.geo.kgk-cgc.ch/ilisite.xml": {
+    "bytes": 3357,
+    "etag": "\"d1d-661b55bd4b543\"",
+    "last_modified": "Thu, 03 Dec 2026 07:03:37 GMT",
+    "sha256": "100220e4ce8d6464a925b18c70512fa3dc04d75db8f36c6ea60da9815ed68de4"
+  },
+  "https://models.geo.llv.li/ilimodels.xml": {
+    "bytes": 28046,
+    "etag": "\"6d8e-6120cc5fb6329\"",
+    "last_modified": "Fri, 23 Feb 2024 13:45:30 GMT",
+    "sha256": "772c5de7a1c3f029069fe30e3f9ede919d896ea253b35490911ab30b12e9f6bb"
+  },
+  "https://models.geo.llv.li/ilisite.xml": {
+    "bytes": 860,
+    "etag": "\"35c-5d3963689947d\"",
+    "last_modified": "Mon, 20 Dec 2021 16:16:37 GMT",
+    "sha256": "844dfa144bd6ba9d3d03d0bb7bf227825947462641d0db9cd918580bbdef4237"
+  },
+  "https://models.geo.lu.ch/ilimodels.xml": {
+    "bytes": 29166,
+    "etag": "\"a6ea09ab25cdd1:0\"",
+    "last_modified": "Thu, 15 Oct 2026 14:36:45 GMT",
+    "sha256": "9291fbe8145e11af1aaf18daa166bffa1de70596e5675dcf225d8ade339dd5ac"
+  },
+  "https://models.geo.lu.ch/ilisite.xml": {
+    "bytes": 1083,
+    "etag": "\"72da5f90b25cdd1:0\"",
+    "last_modified": "Thu, 15 Oct 2026 14:36:28 GMT",
+    "sha256": "9670920fb49f8bbf8b0ff261e95a0e64fc6ccb137cb9a8dac41b48745250212c"
+  },
+  "https://models.geo.sg.ch/ilimodels.xml": {
+    "bytes": 40643,
+    "etag": "\"9ec3-6629f956f3ddf\"",
+    "last_modified": "Mon, 14 Dec 2026 22:30:06 GMT",
+    "sha256": "e210d50b1c458ef488c9ebea7a8a00673ff6d77c07b3923ebdf175ca9eea6d9a"
+  },
+  "https://models.geo.sg.ch/ilisite.xml": {
+    "bytes": 1104,
+    "etag": "\"450-6338351c4ea8d\"",
+    "last_modified": "Thu, 24 Apr 2025 10:02:45 GMT",
+    "sha256": "efc657b636baf8c705c852bcc59a313b04dd0811b75f1078ae56b9de0f51663a"
+  },
+  "https://models.geo.sh.ch/ilimodels.xml": {
+    "bytes": 38824,
+    "etag": "\"93d1c4b952db1:0\"",
+    "last_modified": "Fri, 20 Dec 2024 08:27:32 GMT",
+    "sha256": "c51eecf5dc0c7f45039ff5d7b342d44e716f2e0e4bb1684aa51da5b6c11549d4"
+  },
+  "https://models.geo.sh.ch/ilisite.xml": {
+    "bytes": 1256,
+    "etag": "\"2ca312f08126d91:0\"",
+    "last_modified": "Thu, 12 Jan 2023 12:32:30 GMT",
+    "sha256": "00a6547ee8740ed8c02f98f4f1ad94d4f15f16f56a38d9f5290702e7c6541b80"
+  },
+  "https://models.geo.tg.ch/ilimodels.xml": {
+    "bytes": 28995,
+    "etag": "\"7143-6625c57a1d1c0\"",
+    "last_modified": "Fri, 11 Dec 2026 14:16:47 GMT",
+    "sha256": "d9beb5364c1bc1272bd529670bb201ac8fab0815e6ba29c334ac496effb0de2c"
+  },
+  "https://models.geo.tg.ch/ilisite.xml": {
+    "bytes": 1320,
+    "etag": "\"528-6625c57a1d1c0\"",
+    "last_modified": "Fri, 11 Dec 2026 14:16:47 GMT",
+    "sha256": "d8b30321dc5d4b6cbf41fb9250ce8c76d11f30ae3fec50893e353d006def4a3a"
+  },
+  "https://models.geo.vs.ch/ilimodels.xml": {
+    "bytes": 5250,
+    "etag": "\"0bae9ef24d2dc1:0\"",
+    "last_modified": "Wed, 22 Apr 2026 06:55:00 GMT",
+    "sha256": "20252c3c85224409d3de4aead61d39150cfbeb30e4c901a79f4eab06500a29d0"
+  },
+  "https://models.gis-daten.ch/nw-ow/ilimodels.xml": {
+    "bytes": 44473,
+    "etag": "\"fd1f3ae6306cdd1:0\"",
+    "last_modified": "Wed, 04 Nov 2026 07:48:36 GMT",
+    "sha256": "2302894c226398c4c3271342a436c4f22ea60dc2d1592e68065a368458642204"
+  },
+  "https://models.gis-daten.ch/nw-ow/ilisite.xml": {
+    "bytes": 909,
+    "etag": "\"6313357786adc1:0\"",
+    "last_modified": "Thu, 11 Dec 2025 08:30:00 GMT",
+    "sha256": "162fa9cb3d707744296f49a3b386701fedc3f1662f9c649aa9273fa75d5cb17d"
+  },
+  "https://models.interlis.ch/ilimodels.xml": {
+    "bytes": 55800,
+    "etag": "\"d9f8-65c350a5f818e\"",
+    "last_modified": "Thu, 24 Sep 2026 06:52:17 GMT",
+    "sha256": "2defccf0152978dd2a5b46bc4fa95ca818bb3a66813f5fb99d89c1fb54507853"
+  },
+  "https://models.interlis.ch/ilisite.xml": {
+    "bytes": 1559,
+    "etag": "\"617-6527969c8fa4d\"",
+    "last_modified": "Sat, 23 May 2026 10:14:39 GMT",
+    "sha256": "27845ecacfbb72c0c584ecbd99295def618f0af22cf939a6a5fbb5b2800b81ac"
+  },
+  "https://models.kgk-cgc.ch/ilimodels.xml": {
+    "bytes": 39567,
+    "etag": "\"9a8f-65e7e8c226de3\"",
+    "last_modified": "Fri, 23 Oct 2026 09:24:30 GMT",
+    "sha256": "b774652da8ed3d61d4e45a8219990488eabb9a2334034fec490e85326e85ab14"
+  },
+  "https://models.kgk-cgc.ch/ilisite.xml": {
+    "bytes": 3357,
+    "etag": "\"d1d-661b55bd4b543\"",
+    "last_modified": "Thu, 03 Dec 2026 07:03:37 GMT",
+    "sha256": "100220e4ce8d6464a925b18c70512fa3dc04d75db8f36c6ea60da9815ed68de4"
+  },
+  "https://models.lisag.ch/ur/ilimodels.xml": {
+    "bytes": 48477,
+    "etag": "\"0x8DF508ACA36FEAE\"",
+    "last_modified": "Wed, 02 Dec 2026 15:41:53 GMT",
+    "sha256": "b3b19270e2346cc28e79e7738b95ac904ab3face729da7863051a9fba0450bdc"
+  },
+  "https://models.lisag.ch/ur/ilisite.xml": {
+    "bytes": 1180,
+    "etag": "\"0x8DF508ACA1261B9\"",
+    "last_modified": "Wed, 02 Dec 2026 15:41:53 GMT",
+    "sha256": "f62a2e2dda3fe3fbea8a8ad8b6f91fcb25d082bbdeddce92ea8293b0fa4224c7"
+  }
+}
