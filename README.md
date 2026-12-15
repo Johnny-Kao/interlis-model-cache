@@ -101,3 +101,43 @@ Manual run: Actions → Daily INTERLIS index sync → Run workflow. Or use `gh w
 - [Solothurn Repo Checker](https://geo.so.ch/repochecker)
 - [KGK Action 42](https://www.kgk-cgc.ch/application/files/1617/7635/3423/Aktionsplan2026_2027_DE.pdf)
 - [FSDI terms of use](https://www.geo.admin.ch/en/general-terms-of-use-fsdi)
+
+## Upstream repository URLs (35)
+
+The initial source inventory is based on the repository URLs observed in the TEKSI Wastewater CI log. Inclusion does not imply an official affiliation or redistribution permission. The machine-readable inventory is in [`config/sources.json`](config/sources.json).
+
+1. <http://models.geo.admin.ch/>
+2. <http://models.geo.kgk-cgc.ch/>
+3. <http://models.geo.zh.ch/>
+4. <http://models.ilitools.ch/>
+5. <http://models.interlis.ch/>
+6. <https://405.sia.ch/models/>
+7. <https://data.geo.so.ch/>
+8. <https://evd.vd.ch/geo/>
+9. <https://geo.so.ch/datahub/>
+10. <https://geo.so.ch/models/>
+11. <https://geo.so.ch/usabilityhub/>
+12. <https://models.geo.admin.ch/>
+13. <https://models.geo.ag.ch/>
+14. <https://models.geo.ai.ch/>
+15. <https://models.geo.ar.ch/>
+16. <https://models.geo.be.ch/>
+17. <https://models.geo.bl.ch/>
+18. <https://models.geo.bs.ch/>
+19. <https://models.geo.gl.ch/>
+20. <https://models.geo.gr.ch/>
+21. <https://models.geo.kgk-cgc.ch/>
+22. <https://models.geo.llv.li/>
+23. <https://models.geo.lu.ch/>
+24. <https://models.geo.sg.ch/>
+25. <https://models.geo.sh.ch/>
+26. <https://models.geo.sz.ch/>
+27. <https://models.geo.tg.ch/>
+28. <https://models.geo.ti.ch/>
+29. <https://models.geo.vs.ch/>
+30. <https://models.geo.zg.ch/>
+31. <https://models.gis-daten.ch/nw-ow/>
+32. <https://models.interlis.ch/>
+33. <https://models.kgk-cgc.ch/>
+34. <https://models.lisag.ch/ur/>
+35. <https://vsa.ch/models/>
