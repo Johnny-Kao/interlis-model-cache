@@ -1,0 +1,53 @@
+name: TI and VS index compatibility diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/index-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Classify the four public index responses
+        run: |
+          python3 - <<'PY'
+          import json, re
+          import xml.etree.ElementTree as ET
+          from scripts.sync_indexes import request, normalized, validate_xml
+          for host in ("models.geo.ti.ch", "models.geo.vs.ch"):
+              for name in ("ilisite.xml", "ilimodels.xml"):
+                  url = "https://" + host + "/" + name
+                  r = {"url": url}
+                  try:
+                      status, headers, body = request(url, {})
+                      headers = normalized(headers)
+                      r.update(http=status, content_type=headers.get("content-type"), bytes=len(body))
+                      if status == 200:
+                          prefix = body[:4096].decode("utf-8", errors="replace").lstrip("\ufeff \t\r\n")
+                          r["html_doctype"] = bool(re.search(r"<!DOCTYPE\s+html\b", prefix, re.I))
+                          r["html_tag"] = bool(re.search(r"<html(?:\s|>)", prefix, re.I))
+                          r["transfer_tag"] = bool(re.search(r"<(?:[\w.-]+:)?TRANSFER(?:\s|>)", prefix, re.I))
+                          r["doctype_present"] = b"<!DOCTYPE" in body.upper()
+                          r["entity_present"] = b"<!ENTITY" in body.upper()
+                          if not r["doctype_present"] and not r["entity_present"]:
+                              try:
+                                  root = ET.fromstring(body)
+                                  r["xml_root"] = root.tag.rsplit("}", 1)[-1]
+                                  r["model_entries"] = sum(e.tag.rsplit("}", 1)[-1].endswith(".ModelMetadata") for e in root.iter())
+                              except ET.ParseError:
+                                  r["xml_parse"] = "invalid"
+                          try:
+                              validate_xml(body, name)
+                              r["current_validator"] = "pass"
+                          except (ValueError, ET.ParseError) as e:
+                              r["current_validator"] = str(e)
+                  except (OSError, ValueError) as e:
+                      r["error"] = type(e).__name__
+                  print(json.dumps(r))
+                  with open("$GITHUB_STEP_SUMMARY".replace("$GITHUB_STEP_SUMMARY", __import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as f:
+                      f.write("\n```json\n"+json.dumps(r, indent=2)+"\n```\n")
+          PY
