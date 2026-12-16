@@ -31278,7 +31278,7 @@
     <IliRepository09.RepositoryIndex.ModelMetadata TID="019131">
       <Name>swissBOUNDARIES3D_ili2_LV95_V1_5</Name>
       <SchemaLanguage>ili2_3</SchemaLanguage>
-      <File>Swisstopo/swissBOUNDARIES3D_ili2_LV95_V1_5.ili</File>
+      <File>Swisstopo/replaced/swissBOUNDARIES3D_ili2_LV95_V1_5.ili</File>
       <Version>2024-01-01</Version>
       <publishingDate>2023-12-09</publishingDate>
       <dependsOnModel>
@@ -33930,6 +33930,24 @@
       <technicalContact>mailto:vermessung@swisstopo.ch</technicalContact>
       <furtherInformation>https://www.swisstopo.admin.ch/de/schweizerische-bezugssysteme</furtherInformation>
       <md5>c9db998c2577397cee7e03316a2ad62b</md5>
+    </IliRepository20.RepositoryIndex.ModelMetadata>
+
+    <IliRepository20.RepositoryIndex.ModelMetadata TID="519018">
+      <Name>swissBOUNDARIES3D_V2</Name>
+      <SchemaLanguage>ili2_4</SchemaLanguage>
+      <File>Swisstopo/swissBOUNDARIES3D_V2.ili</File>
+      <Version>2027-01-01</Version>
+      <publishingDate>2026-12-16</publishingDate>
+      <dependsOnModel>
+        <IliRepository20.ModelName_>
+          <value>GeometryCHLV95_V2</value>
+        </IliRepository20.ModelName_>
+      </dependsOnModel>
+      <Tags>39.3</Tags>
+      <Issuer>https://models.geo.admin.ch/Swisstopo/</Issuer>
+      <technicalContact>mailto:geodata@swisstopo.ch</technicalContact>
+      <furtherInformation>https://www.swisstopo.admin.ch/de/landschaftsmodell-swissboundaries3d</furtherInformation>
+      <md5>dc3e53c09a9cd460d391586ed738dad5</md5>
     </IliRepository20.RepositoryIndex.ModelMetadata>
 
 <!-- =================================================================== -->
