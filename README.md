@@ -9,11 +9,11 @@ Independent research project; not an official INTERLIS, KGK or TEKSI service.
 [![Daily sync](https://github.com/Johnny-Kao/interlis-model-cache/actions/workflows/daily.yml/badge.svg)](https://github.com/Johnny-Kao/interlis-model-cache/actions/workflows/daily.yml)
 
 <!-- sync-status:start -->
-**Last checked:** 2026-12-21 10:38 UTC · [Run #50781793410](https://github.com/Johnny-Kao/interlis-model-cache/actions/runs/50781793410)
+**Last checked:** 2026-12-22 10:17 UTC · [Run #51031506050](https://github.com/Johnny-Kao/interlis-model-cache/actions/runs/51031506050)
 
 | Model index sources reachable | XML indexes archived | Model sources without archive |
 | ---: | ---: | ---: |
-| 27/35 | 63/70 | 3 |
+| 26/35 | 63/70 | 3 |
 <!-- sync-status:end -->
 
 ## How it works

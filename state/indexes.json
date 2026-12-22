@@ -96,8 +96,8 @@
     "sha256": "4d0e901b1b7db3e6487c00c626b0080557d7e7fc103b13a0c99d74c7857eaaf6"
   },
   "https://geo.so.ch/models/ilimodels.xml": {
-    "bytes": 226899,
-    "sha256": "806f85a7fe877cd6ed5bb868a045163bc62ab5676b46f17d93087b0c9f6a554e"
+    "bytes": 227443,
+    "sha256": "3642dc0b1a903f139dc5bf53385e7b9ee104395befdf9729a5fb6bfaa649c604"
   },
   "https://geo.so.ch/models/ilisite.xml": {
     "bytes": 1876,
@@ -237,9 +237,9 @@
   },
   "https://models.geo.lu.ch/ilimodels.xml": {
     "bytes": 29166,
-    "etag": "\"a6ea09ab25cdd1:0\"",
-    "last_modified": "Thu, 15 Oct 2026 14:36:45 GMT",
-    "sha256": "9291fbe8145e11af1aaf18daa166bffa1de70596e5675dcf225d8ade339dd5ac"
+    "etag": "\"e14c3a8c5491dd1:0\"",
+    "last_modified": "Mon, 21 Dec 2026 14:07:00 GMT",
+    "sha256": "520465fff709ad077c87a600102bca957eff30dcfb72c88f3f7659884e61f5d7"
   },
   "https://models.geo.lu.ch/ilisite.xml": {
     "bytes": 1083,
