@@ -433,7 +433,7 @@
         <File>Raumplanung/Nutzungsplanung_NWOW_V2.ili</File>
         <Version>2026-02-20</Version>
         <NameLanguage>de</NameLanguage>
-        <publishingDate>2026-10-22</publishingDate>
+        <publishingDate>2026-11-13</publishingDate>
         <dependsOnModel>
           <IliRepository20.ModelName_>
             <value>GeometryCHLV95_V2</value>
@@ -448,7 +448,7 @@
         <technicalContact>mailto:stans@gis-daten.ch</technicalContact>
         <furtherInformation>https://models.gis-daten.ch/nw-ow/Raumplanung/Nutzungsplanung_Doku_Kataloge/Nutzungsplanung_NWOW_V2_UML.pdf</furtherInformation>
         <browseOnly>false</browseOnly>
-        <md5>9fe00356a10a92ea753c2cf6cf6db3e7</md5>
+        <md5>33134e60bd35c4c2aae457c59817e47b</md5>
       </IliRepository20.RepositoryIndex.ModelMetadata>
       <IliRepository20.RepositoryIndex.ModelMetadata TID="22">
         <Name>Fischereienzen_V1_0</Name>
@@ -617,9 +617,9 @@
         <Name>Geotope_NWOW_V1</Name>
         <SchemaLanguage>ili2_4</SchemaLanguage>
         <File>Natur_Landschaftsschutz/Geotope_NWOW_V1.ili</File>
-        <Version>2026-01-05</Version>
+        <Version>2026-12-22</Version>
         <NameLanguage>de</NameLanguage>
-        <publishingDate>2026-02-26</publishingDate>
+        <publishingDate>2026-12-22</publishingDate>
         <dependsOnModel>
           <IliRepository20.ModelName_>
             <value>GeometryCHLV95_V2</value>
@@ -633,7 +633,7 @@
         <Issuer>https://models.gis-daten.ch/nw-ow/Natur_Landschaftsschutz/</Issuer>
         <technicalContact>mailto:support@gis-daten.ch</technicalContact>
         <browseOnly>false</browseOnly>
-        <md5>3099d05a0e2ec5bb318d0a43b54c46d9</md5>
+        <md5>91ba51d4a87b4934b5405b8ab2adedb3</md5>
       </IliRepository20.RepositoryIndex.ModelMetadata>
       <IliRepository20.RepositoryIndex.ModelMetadata TID="32">
         <Name>Artenschutz_OW_V1_0</Name>
