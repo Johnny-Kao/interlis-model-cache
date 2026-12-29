@@ -24,10 +24,10 @@
     "sha256": "100220e4ce8d6464a925b18c70512fa3dc04d75db8f36c6ea60da9815ed68de4"
   },
   "http://models.geo.zh.ch/ilimodels.xml": {
-    "bytes": 54433,
-    "etag": "W/\"d4a1-65b0cbdc7ff80-gzip\"",
-    "last_modified": "Wed, 09 Sep 2026 13:22:22 GMT",
-    "sha256": "378576f08de2fed47d450a5f690e5e3581129d6cf65f8888fcf91939c61705b1"
+    "bytes": 54473,
+    "etag": "W/\"d4c9-663b3c9ba75c0-gzip\"",
+    "last_modified": "Mon, 28 Dec 2026 16:01:35 GMT",
+    "sha256": "5c1655dec83d387420bf65b07baaab4fe56ffa0a249a3d4529d79e22fdbe1105"
   },
   "http://models.geo.zh.ch/ilisite.xml": {
     "bytes": 977,

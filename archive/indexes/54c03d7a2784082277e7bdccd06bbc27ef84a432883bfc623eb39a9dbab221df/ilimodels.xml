@@ -674,6 +674,7 @@
         <technicalContact>mailto:gis@bd.zh.ch</technicalContact>
         <md5></md5>
       </IliRepository20.RepositoryIndex.ModelMetadata>
+      <!-- obsolete (invalid model)
       <IliRepository20.RepositoryIndex.ModelMetadata TID="Naturgefahren_ZH_V1_LV95_2019-04-09_IL23">
         <Name>Naturgefahren_ZH_V1_LV95</Name>
         <SchemaLanguage>ili2_3</SchemaLanguage>
@@ -693,7 +694,7 @@
         <Issuer>http://models.geo.zh.ch</Issuer>
         <technicalContact>mailto:gis@bd.zh.ch</technicalContact>
         <md5></md5>
-      </IliRepository20.RepositoryIndex.ModelMetadata>
+      </IliRepository20.RepositoryIndex.ModelMetadata> -->
       <IliRepository20.RepositoryIndex.ModelMetadata TID="Energieplanung_kommunal_ZH_V2_LV95">
         <Name>Energieplanung_kommunal_ZH_V2_LV95</Name>
         <SchemaLanguage>ili2_3</SchemaLanguage>
